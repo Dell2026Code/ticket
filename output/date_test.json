@@ -1,0 +1,189 @@
+{
+  "results": [
+    {
+      "name": "相对日期解析",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "具体日期解析",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "过期日期状态为 past",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "超范围日期状态为 out_of_range",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "多日期表达取最后说出",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "跨年完整日期解析",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "完整日期展示格式",
+      "passed": true,
+      "detail": "2026年12月25日（周五）"
+    },
+    {
+      "name": "航班列表展示完整年月日",
+      "passed": true,
+      "detail": "['2026年12月25日（周五）', '2026年12月25日（周五）', '2026年12月25日（周五）']"
+    },
+    {
+      "name": "航班列表含起飞到达时刻与历时",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "回复不把「明天」当作日期输出",
+      "passed": true,
+      "detail": "[SQLite航班库] 2026年12月25日（周五） · 上海 → 北京 · 命中3班 / 库内共9900班"
+    },
+    {
+      "name": "过去日期被拒绝并说明原因",
+      "passed": true,
+      "detail": "抱歉，2026年12月20日（周日）已经过去，无法提供机票。"
+    },
+    {
+      "name": "拒绝后保留原有合法日期",
+      "passed": true,
+      "detail": "{'departure': '上海', 'destination': '北京', 'date': '明天', 'num_people': 2}"
+    },
+    {
+      "name": "拒绝时不触发数据库查询",
+      "passed": true,
+      "detail": "抱歉，2026年12月20日（周日）已经过去，无法提供机票。"
+    },
+    {
+      "name": "拒绝后可正常继续预订",
+      "passed": true,
+      "detail": "预订成功！已为您预订：海航HU1379  07:40 上海 → 10:15 北京 历时2小时35分  2026年12月25日（周五）  ¥700"
+    },
+    {
+      "name": "直接预订过去日期被拒绝",
+      "passed": true,
+      "detail": "抱歉，2026年12月20日（周日）已经过去，无法提供机票。"
+    },
+    {
+      "name": "无航班被写入待确认列表",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "默认预订第一班与库存校验目标一致",
+      "passed": true,
+      "detail": "(3157, 3157)"
+    },
+    {
+      "name": "预订成功扣减SQLite余票",
+      "passed": true,
+      "detail": "orig=6, booked=6, left=0"
+    },
+    {
+      "name": "售罄班次不再展示给用户",
+      "passed": true,
+      "detail": "[3158, 3159]"
+    },
+    {
+      "name": "余票不足时拒绝超卖",
+      "passed": true,
+      "detail": "no_seats"
+    },
+    {
+      "name": "取消订单返还余票",
+      "passed": true,
+      "detail": "orig=6, restored=6"
+    },
+    {
+      "name": "非地名词不再污染城市槽位",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "「帮我取消」识别为取消订单",
+      "passed": true,
+      "detail": "cancel_order"
+    },
+    {
+      "name": "口语查价识别为查询票价",
+      "passed": true,
+      "detail": "('query_price', {'destination': '成都', 'date': '明天'})"
+    },
+    {
+      "name": "四位年份不被截成年月日",
+      "passed": true,
+      "detail": "('2027年1月13号', datetime.date(2027, 1, 13))"
+    },
+    {
+      "name": "两位年份口语解析正确",
+      "passed": true,
+      "detail": "('27年1月13号', datetime.date(2027, 1, 13))"
+    },
+    {
+      "name": "带年份改期真实命中对应日期航班",
+      "passed": true,
+      "detail": "[SQLite航班库] 2027年1月13日（周三） · 北京 → 上海 · 命中3班 / 库内共9900班"
+    },
+    {
+      "name": "带年份改期写入正确日期槽位",
+      "passed": true,
+      "detail": "{'departure': '北京', 'destination': '上海', 'date': '2027年1月13号', 'num_people': 2}"
+    },
+    {
+      "name": "两位年份改期真实命中对应日期航班",
+      "passed": true,
+      "detail": "[SQLite航班库] 2027年1月13日（周三） · 北京 → 上海 · 命中3班 / 库内共9900班"
+    },
+    {
+      "name": "跨年无年份日期顺延到明年",
+      "passed": true,
+      "detail": "2027-01-20"
+    },
+    {
+      "name": "「明年」不被误判为城市",
+      "passed": true,
+      "detail": "{'date': '明年2月1号'}"
+    },
+    {
+      "name": "区间段问句识别为查询可订区间",
+      "passed": true,
+      "detail": "当前可预订的机票日期区间为：2026年12月24日（周四） ~ 2027年1月22日（周五）（共 30 天）。"
+    },
+    {
+      "name": "区间段问句不抽取虚构城市",
+      "passed": true,
+      "detail": "{}"
+    },
+    {
+      "name": "区间段问句展示完整可订起止日期",
+      "passed": true,
+      "detail": "当前可预订的机票日期区间为：2026年12月24日（周四） ~ 2027年1月22日（周五）（共 30 天）。"
+    },
+    {
+      "name": "区间段问句不触发数据库查询也不写脏航线",
+      "passed": true,
+      "detail": "routes 110 -> 110"
+    },
+    {
+      "name": "「能订到哪天」识别为区间问句",
+      "passed": true,
+      "detail": "query_date_range"
+    },
+    {
+      "name": "非地名词不再被判为城市",
+      "passed": true,
+      "detail": "[]"
+    }
+  ]
+}

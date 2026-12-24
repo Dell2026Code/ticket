@@ -1,0 +1,186 @@
+{
+  "nlu_nb": {
+    "model": "nb",
+    "accuracy": 0.9796,
+    "macro_p": 0.95,
+    "macro_r": 0.9333,
+    "macro_f1": 0.9314,
+    "weighted_p": 0.9847,
+    "weighted_r": 0.9796,
+    "weighted_f1": 0.979
+  },
+  "nlu_svm": {
+    "model": "svm",
+    "accuracy": 0.9796,
+    "macro_p": 0.95,
+    "macro_r": 0.9333,
+    "macro_f1": 0.9314,
+    "weighted_p": 0.9847,
+    "weighted_r": 0.9796,
+    "weighted_f1": 0.979
+  },
+  "slot_filling": {
+    "model": "nb",
+    "slot_keys": [
+      "departure",
+      "destination",
+      "date",
+      "num_people",
+      "hour_pref",
+      "only_upcoming",
+      "flight_choice"
+    ],
+    "per_slot": {
+      "departure": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 30,
+        "tp": 30,
+        "fp": 0,
+        "fn": 0
+      },
+      "destination": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 42,
+        "tp": 42,
+        "fp": 0,
+        "fn": 0
+      },
+      "date": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 24,
+        "tp": 24,
+        "fp": 0,
+        "fn": 0
+      },
+      "num_people": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 19,
+        "tp": 19,
+        "fp": 0,
+        "fn": 0
+      },
+      "hour_pref": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      },
+      "only_upcoming": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5,
+        "tp": 5,
+        "fp": 0,
+        "fn": 0
+      },
+      "flight_choice": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8,
+        "tp": 8,
+        "fp": 0,
+        "fn": 0
+      }
+    },
+    "macro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "micro": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "slot_accuracy": 1.0,
+      "exact_match": 1.0,
+      "tp": 136,
+      "fp": 0,
+      "fn": 0,
+      "tn": 263,
+      "samples": 57
+    },
+    "groups": {
+      "single_turn": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "slot_accuracy": 1.0,
+        "exact_match": 1.0,
+        "tp": 61,
+        "fp": 0,
+        "fn": 0,
+        "tn": 177,
+        "samples": 34
+      },
+      "dialogue": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "slot_accuracy": 1.0,
+        "exact_match": 1.0,
+        "tp": 75,
+        "fp": 0,
+        "fn": 0,
+        "tn": 86,
+        "samples": 23
+      },
+      "overall": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "slot_accuracy": 1.0,
+        "exact_match": 1.0,
+        "tp": 136,
+        "fp": 0,
+        "fn": 0,
+        "tn": 263,
+        "samples": 57
+      }
+    },
+    "errors": []
+  },
+  "dialogue_success": {
+    "success": 3,
+    "total": 3,
+    "rate": 1.0
+  },
+  "order_flow": {
+    "passed": 13,
+    "total": 13,
+    "rate": 1.0
+  },
+  "database": {
+    "passed": 16,
+    "total": 16,
+    "rate": 1.0,
+    "db_stats": {
+      "total": 9810,
+      "routes": 109,
+      "dates": 30,
+      "date_range": "2026-12-24 ~ 2027-01-22"
+    }
+  },
+  "date_stock": {
+    "passed": 37,
+    "total": 37,
+    "rate": 1.0
+  },
+  "city_validity": {
+    "passed": 14,
+    "total": 14,
+    "rate": 1.0
+  }
+}

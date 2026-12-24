@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "name": "真实城市与别名均被识别",
+      "passed": true,
+      "detail": "未识别=[]"
+    },
+    {
+      "name": "虚构地点与常见非地名词全部拒绝",
+      "passed": true,
+      "detail": "误放行=[]"
+    },
+    {
+      "name": "虚构地点不污染城市槽位",
+      "passed": true,
+      "detail": "{'date': '明天', 'num_people': 2}"
+    },
+    {
+      "name": "NLU 明确标注非法地点及角色",
+      "passed": true,
+      "detail": "[{'role': '出发地', 'value': '橘子'}, {'role': '目的地', 'value': '扇子'}]"
+    },
+    {
+      "name": "截图1「从郑州到扇子」被拒绝",
+      "passed": true,
+      "detail": "抱歉，目的地「扇子」不是可识别的城市，无法提供机票。"
+    },
+    {
+      "name": "拒绝后不残留待确认航班且清空非法目的地",
+      "passed": true,
+      "detail": "{'departure': '郑州', 'date': '2027年1月22号', 'num_people': 2}"
+    },
+    {
+      "name": "截图2「从橘子到扇子」双地点被拒绝",
+      "passed": true,
+      "detail": "抱歉，出发地「橘子」、目的地「扇子」不是可识别的城市，无法提供机票。"
+    },
+    {
+      "name": "非法地点未写入SQLite航线",
+      "passed": true,
+      "detail": "routes 110 -> 110"
+    },
+    {
+      "name": "数据库层拒绝虚构目的地",
+      "passed": true,
+      "detail": "地点不存在或暂不支持：目的地「扇子」"
+    },
+    {
+      "name": "ensure_route 拒绝虚构城市入库",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "真实县级市航线正常生成并可查询",
+      "passed": true,
+      "detail": "[按需扩充班次] 2026年12月26日（周六） · 漠河 → 伊宁 · 命中3班 / 库内共9900班"
+    },
+    {
+      "name": "按需扩充航线二次查询结果一致",
+      "passed": true,
+      "detail": "db"
+    },
+    {
+      "name": "更正为真实城市后可继续预订",
+      "passed": true,
+      "detail": "预订成功！已为您预订：南航CZ3038  07:30 郑州 → 10:35 北京 历时3小时5分  2027年1月22日（周五）  ¥640"
+    },
+    {
+      "name": "SQLite航班库不含虚构地点航线",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "passed": 14,
+  "total": 14
+}

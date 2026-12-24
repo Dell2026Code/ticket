@@ -1,0 +1,95 @@
+{
+  "description": "槽位填充人工标注测试集。single_turn 标注该句显式提及的槽位；dialogues 标注每轮结束后的累计槽位（含上下文继承）。",
+  "slot_keys": ["departure", "destination", "date", "num_people", "hour_pref", "only_upcoming", "flight_choice"],
+  "single_turn": [
+    {"text": "我要订一张从北京到上海的机票", "slots": {"departure": "北京", "destination": "上海", "num_people": 1}},
+    {"text": "帮我预订郑州飞往成都的航班", "slots": {"departure": "郑州", "destination": "成都"}},
+    {"text": "我想买去深圳的机票", "slots": {"destination": "深圳"}},
+    {"text": "从喀什到呼伦贝尔", "slots": {"departure": "喀什", "destination": "呼伦贝尔"}},
+    {"text": "订明天从上海出发去厦门的票", "slots": {"departure": "上海", "destination": "厦门", "date": "明天"}},
+    {"text": "后天两位乘客从广州到杭州", "slots": {"departure": "广州", "destination": "杭州", "date": "后天", "num_people": 2}},
+    {"text": "12月23号三个人飞西安", "slots": {"destination": "西安", "date": "12月23号", "num_people": 3}},
+    {"text": "下午1点从北京飞上海", "slots": {"departure": "北京", "destination": "上海", "hour_pref": 13}},
+    {"text": "上午9点两位", "slots": {"hour_pref": 9, "num_people": 2}},
+    {"text": "晚上8点半去南京", "slots": {"destination": "南京", "hour_pref": 20}},
+    {"text": "13:30从成都出发", "slots": {"departure": "成都", "hour_pref": 13}},
+    {"text": "给我找今天还能赶上的", "slots": {"date": "今天", "only_upcoming": true}},
+    {"text": "有没有来得及的航班", "slots": {"only_upcoming": true}},
+    {"text": "我要第二班", "slots": {"flight_choice": 2}},
+    {"text": "要第3个", "slots": {"flight_choice": 3}},
+    {"text": "选CA1831", "slots": {"flight_choice": "CA1831"}},
+    {"text": "来最便宜的那班", "slots": {"flight_choice": "cheapest"}},
+    {"text": "最早的一班", "slots": {"flight_choice": "earliest"}},
+    {"text": "最晚的航班", "slots": {"flight_choice": "latest"}},
+    {"text": "从帝都到魔都", "slots": {"departure": "北京", "destination": "上海"}},
+    {"text": "去鹏城的机票", "slots": {"destination": "深圳"}},
+    {"text": "确认", "slots": {}},
+    {"text": "不要", "slots": {}},
+    {"text": "取消订单", "slots": {}},
+    {"text": "查一下去青岛的机票多少钱", "slots": {"destination": "青岛"}},
+    {"text": "北京到天津多少钱", "slots": {"departure": "北京", "destination": "天津"}},
+    {"text": "4位乘客，明天", "slots": {"num_people": 4, "date": "明天"}},
+    {"text": "两张票从杭州到三亚", "slots": {"num_people": 2, "departure": "杭州", "destination": "三亚"}},
+    {"text": "二十号去重庆", "slots": {"date": "20号", "destination": "重庆"}},
+    {"text": "3月5号一位乘客从西安飞昆明", "slots": {"date": "3月5号", "num_people": 1, "departure": "西安", "destination": "昆明"}},
+    {"text": "周五晚上六点去长沙", "slots": {"date": "周五", "hour_pref": 18, "destination": "长沙"}},
+    {"text": "我要从哈尔滨到漠河的票", "slots": {"departure": "哈尔滨", "destination": "漠河"}},
+    {"text": "订一张去拉萨的机票", "slots": {"num_people": 1, "destination": "拉萨"}},
+    {"text": "改成到深圳", "slots": {"destination": "深圳"}}
+  ],
+  "dialogues": [
+    {
+      "name": "正常订票渐进补充",
+      "turns": [
+        {"text": "我要订机票", "slots": {}},
+        {"text": "从北京到上海", "slots": {"departure": "北京", "destination": "上海"}},
+        {"text": "明天出发", "slots": {"departure": "北京", "destination": "上海", "date": "明天"}},
+        {"text": "两位乘客", "slots": {"departure": "北京", "destination": "上海", "date": "明天", "num_people": 2}},
+        {"text": "确认", "slots": {"departure": "北京", "destination": "上海", "date": "明天", "num_people": 2}}
+      ]
+    },
+    {
+      "name": "中途修改目的地",
+      "turns": [
+        {"text": "我要去北京", "slots": {"destination": "北京"}},
+        {"text": "明天出发", "slots": {"destination": "北京", "date": "明天"}},
+        {"text": "从上海走", "slots": {"departure": "上海", "destination": "北京", "date": "明天"}},
+        {"text": "一位乘客", "slots": {"departure": "上海", "destination": "北京", "date": "明天", "num_people": 1}},
+        {"text": "不对，改成到深圳", "slots": {"departure": "上海", "destination": "深圳", "date": "明天", "num_people": 1}},
+        {"text": "确认", "slots": {"departure": "上海", "destination": "深圳", "date": "明天", "num_people": 1}}
+      ]
+    },
+    {
+      "name": "查价补充时段与城市",
+      "turns": [
+        {"text": "查一下去北京的机票多少钱", "slots": {"destination": "北京"}},
+        {"text": "现在下午1点啊", "slots": {"destination": "北京", "hour_pref": 13}},
+        {"text": "从郑州出发", "slots": {"departure": "郑州", "destination": "北京", "hour_pref": 13}}
+      ]
+    },
+    {
+      "name": "选班与上下文继承",
+      "turns": [
+        {"text": "我要订明天从北京到上海的机票，两位", "slots": {"departure": "北京", "destination": "上海", "date": "明天", "num_people": 2}},
+        {"text": "我要第二班", "slots": {"departure": "北京", "destination": "上海", "date": "明天", "num_people": 2, "flight_choice": 2}},
+        {"text": "确认", "slots": {"departure": "北京", "destination": "上海", "date": "明天", "num_people": 2, "flight_choice": 2}}
+      ]
+    },
+    {
+      "name": "能赶上与时段组合",
+      "turns": [
+        {"text": "给我找今天从上海到北京还能赶上的", "slots": {"departure": "上海", "destination": "北京", "date": "今天", "only_upcoming": true}},
+        {"text": "两位乘客", "slots": {"departure": "上海", "destination": "北京", "date": "今天", "only_upcoming": true, "num_people": 2}},
+        {"text": "下午1点左右", "slots": {"departure": "上海", "destination": "北京", "date": "今天", "only_upcoming": true, "num_people": 2, "hour_pref": 13}}
+      ]
+    },
+    {
+      "name": "别名与冷门城市",
+      "turns": [
+        {"text": "从帝都飞往三亚", "slots": {"departure": "北京", "destination": "三亚"}},
+        {"text": "后天走", "slots": {"departure": "北京", "destination": "三亚", "date": "后天"}},
+        {"text": "三位", "slots": {"departure": "北京", "destination": "三亚", "date": "后天", "num_people": 3}}
+      ]
+    }
+  ]
+}

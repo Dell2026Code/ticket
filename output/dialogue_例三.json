@@ -1,0 +1,379 @@
+{
+  "case": "用例三：信息缺失补充",
+  "desc": "首轮只说去北京，后续逐步补齐槽位，考察上下文继承",
+  "utterances": [
+    "我要去北京",
+    "明天出发",
+    "从上海走",
+    "一位乘客",
+    "确认"
+  ],
+  "logs": [
+    {
+      "role": "system",
+      "text": "您好！我是机票预订助手，请问需要帮您做什么？"
+    },
+    {
+      "role": "user",
+      "text": "我要去北京",
+      "module": "NLU",
+      "nlu": {
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京"
+        },
+        "new_slots": {
+          "destination": "北京"
+        },
+        "invalid_places": [],
+        "order_id": null,
+        "date_iso": null,
+        "date_cn": null,
+        "date_status": null,
+        "text": "我要去北京"
+      }
+    },
+    {
+      "role": "trace",
+      "snapshot": {
+        "turn": 1,
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京"
+        },
+        "missing": [
+          "departure",
+          "date",
+          "num_people"
+        ],
+        "stage": "collecting",
+        "n_flights": 0,
+        "selected_flight": null,
+        "orders": [],
+        "active_orders": 0
+      }
+    },
+    {
+      "role": "trace",
+      "action": {
+        "action": "ask_slot",
+        "slot": "departure",
+        "question": "请问您从哪个城市出发？",
+        "intent": "book_flight"
+      }
+    },
+    {
+      "role": "system",
+      "text": "请问您从哪个城市出发？",
+      "module": "NLG",
+      "action": "ask_slot"
+    },
+    {
+      "role": "user",
+      "text": "明天出发",
+      "module": "NLU",
+      "nlu": {
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天"
+        },
+        "new_slots": {
+          "date": "明天"
+        },
+        "invalid_places": [],
+        "order_id": null,
+        "date_iso": "2026-12-25",
+        "date_cn": "2026年12月25日（周五）",
+        "date_status": "bookable",
+        "text": "明天出发"
+      }
+    },
+    {
+      "role": "trace",
+      "snapshot": {
+        "turn": 2,
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天"
+        },
+        "missing": [
+          "departure",
+          "num_people"
+        ],
+        "stage": "collecting",
+        "n_flights": 0,
+        "selected_flight": null,
+        "orders": [],
+        "active_orders": 0
+      }
+    },
+    {
+      "role": "trace",
+      "action": {
+        "action": "ask_slot",
+        "slot": "departure",
+        "question": "请问您从哪个城市出发？",
+        "intent": "book_flight"
+      }
+    },
+    {
+      "role": "system",
+      "text": "请问您从哪个城市出发？",
+      "module": "NLG",
+      "action": "ask_slot"
+    },
+    {
+      "role": "user",
+      "text": "从上海走",
+      "module": "NLU",
+      "nlu": {
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海"
+        },
+        "new_slots": {
+          "departure": "上海"
+        },
+        "invalid_places": [],
+        "order_id": null,
+        "date_iso": "2026-12-25",
+        "date_cn": "2026年12月25日（周五）",
+        "date_status": "bookable",
+        "text": "从上海走"
+      }
+    },
+    {
+      "role": "trace",
+      "snapshot": {
+        "turn": 3,
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海"
+        },
+        "missing": [
+          "num_people"
+        ],
+        "stage": "collecting",
+        "n_flights": 0,
+        "selected_flight": null,
+        "orders": [],
+        "active_orders": 0
+      }
+    },
+    {
+      "role": "trace",
+      "action": {
+        "action": "ask_slot",
+        "slot": "num_people",
+        "question": "请问有几位乘客？",
+        "intent": "book_flight"
+      }
+    },
+    {
+      "role": "system",
+      "text": "请问有几位乘客？",
+      "module": "NLG",
+      "action": "ask_slot"
+    },
+    {
+      "role": "user",
+      "text": "一位乘客",
+      "module": "NLU",
+      "nlu": {
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海",
+          "num_people": 1
+        },
+        "new_slots": {
+          "num_people": 1
+        },
+        "invalid_places": [],
+        "order_id": null,
+        "date_iso": "2026-12-25",
+        "date_cn": "2026年12月25日（周五）",
+        "date_status": "bookable",
+        "text": "一位乘客"
+      }
+    },
+    {
+      "role": "trace",
+      "snapshot": {
+        "turn": 4,
+        "intent": "book_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海",
+          "num_people": 1
+        },
+        "missing": [],
+        "stage": "confirming",
+        "n_flights": 3,
+        "selected_flight": null,
+        "orders": [],
+        "active_orders": 0
+      }
+    },
+    {
+      "role": "trace",
+      "action": {
+        "action": "query_flight",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海",
+          "num_people": 1
+        },
+        "intent": "book_flight"
+      }
+    },
+    {
+      "role": "trace",
+      "db_query": {
+        "conditions": {
+          "departure": "上海",
+          "destination": "北京",
+          "date": "明天",
+          "date_iso": "2026-12-25",
+          "date_cn": "2026年12月25日（周五）",
+          "hour_pref": null,
+          "only_upcoming": false
+        },
+        "db_total": 9990,
+        "source": "db",
+        "note": "",
+        "count": 3,
+        "error": null,
+        "date_rolled": false,
+        "exact_date": true,
+        "actual_date": "2026-12-25",
+        "actual_date_cn": "2026年12月25日（周五）",
+        "date_range": "2026-12-24 ~ 2027-01-22"
+      }
+    },
+    {
+      "role": "system",
+      "text": "[SQLite航班库] 2026年12月25日（周五） · 上海 → 北京 · 命中3班 / 库内共9990班\n可订日期：2026-12-24 ~ 2027-01-22\n为您查询到以下可乘航班：\n1. 海航HU1379  07:40 上海 → 10:15 北京 历时2小时35分  2026年12月25日（周五）  ¥700  余9张\n2. 厦航MF1386  12:40 上海 → 15:15 北京 历时2小时35分  2026年12月25日（周五）  ¥730  余13张\n3. 国航CA1393  17:40 上海 → 20:15 北京 历时2小时35分  2026年12月25日（周五）  ¥760  余14张\n请问您要预订哪一班？或直接说「确认」预订第一班。\n请问确认预订这班航班吗？（说「确认」或「不要」）",
+      "module": "NLG",
+      "action": "query_flight"
+    },
+    {
+      "role": "user",
+      "text": "确认",
+      "module": "NLU",
+      "nlu": {
+        "intent": "confirm",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海",
+          "num_people": 1
+        },
+        "new_slots": {},
+        "invalid_places": [],
+        "order_id": null,
+        "date_iso": "2026-12-25",
+        "date_cn": "2026年12月25日（周五）",
+        "date_status": "bookable",
+        "text": "确认"
+      }
+    },
+    {
+      "role": "trace",
+      "snapshot": {
+        "turn": 5,
+        "intent": "confirm",
+        "slots": {
+          "destination": "北京",
+          "date": "明天",
+          "departure": "上海",
+          "num_people": 1
+        },
+        "missing": [],
+        "stage": "done",
+        "n_flights": 3,
+        "selected_flight": null,
+        "orders": [
+          {
+            "order_id": "TK202612240001",
+            "flight_id": 1624,
+            "flight_no": "HU1379",
+            "airline": "海航",
+            "departure": "上海",
+            "destination": "北京",
+            "date": "2026-12-25",
+            "date_cn": "2026年12月25日（周五）",
+            "dep_time": "07:40",
+            "arr_time": "10:15",
+            "arr_next_day": 0,
+            "duration_min": 155,
+            "price": 700,
+            "num_people": 1,
+            "total_price": 700,
+            "status": "confirmed",
+            "created_at": "2026-12-24 12:42:37"
+          }
+        ],
+        "active_orders": 1
+      }
+    },
+    {
+      "role": "trace",
+      "action": {
+        "action": "book_success",
+        "intent": "confirm"
+      }
+    },
+    {
+      "role": "system",
+      "text": "预订成功！已为您预订：海航HU1379  07:40 上海 → 10:15 北京 历时2小时35分  2026年12月25日（周五）  ¥700\n订单号：TK202612240001，1位乘客，合计¥700。祝您旅途愉快。",
+      "module": "NLG",
+      "action": "book_success"
+    }
+  ],
+  "final_state": {
+    "turn": 5,
+    "intent": "confirm",
+    "slots": {
+      "destination": "北京",
+      "date": "明天",
+      "departure": "上海",
+      "num_people": 1
+    },
+    "missing": [],
+    "stage": "done",
+    "n_flights": 3,
+    "selected_flight": null,
+    "orders": [
+      {
+        "order_id": "TK202612240001",
+        "flight_id": 1624,
+        "flight_no": "HU1379",
+        "airline": "海航",
+        "departure": "上海",
+        "destination": "北京",
+        "date": "2026-12-25",
+        "date_cn": "2026年12月25日（周五）",
+        "dep_time": "07:40",
+        "arr_time": "10:15",
+        "arr_next_day": 0,
+        "duration_min": 155,
+        "price": 700,
+        "num_people": 1,
+        "total_price": 700,
+        "status": "confirmed",
+        "created_at": "2026-12-24 12:42:37"
+      }
+    ],
+    "active_orders": 1
+  }
+}

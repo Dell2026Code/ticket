@@ -1,0 +1,111 @@
+{
+  "results": [
+    {
+      "name": "NLU 抽取订单号",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "无订单时取消提示",
+      "passed": true,
+      "detail": "您目前还没有可取消的订单，需要先预订机票吗？"
+    },
+    {
+      "name": "预订生成订单实体",
+      "passed": true,
+      "detail": "[{'order_id': 'TK202612240001', 'flight_id': 4, 'flight_no': 'CA1001', 'airline': '国航', 'departure': '北京', 'destination': '上海', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '07:00', 'arr_time': '08:35', 'arr_next_day': 0, 'duration_min': 95, 'price': 690, 'num_people': 2, 'total_price': 1380, 'status': 'confirmed', 'created_at': '2026-12-24 12:42:57'}]"
+    },
+    {
+      "name": "订单号/总价/状态正确",
+      "passed": true,
+      "detail": "{'order_id': 'TK202612240001', 'flight_id': 4, 'flight_no': 'CA1001', 'airline': '国航', 'departure': '北京', 'destination': '上海', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '07:00', 'arr_time': '08:35', 'arr_next_day': 0, 'duration_min': 95, 'price': 690, 'num_people': 2, 'total_price': 1380, 'status': 'confirmed', 'created_at': '2026-12-24 12:42:57'}"
+    },
+    {
+      "name": "回复包含订单号与总价",
+      "passed": true,
+      "detail": "预订成功！已为您预订：国航CA1001  07:00 北京 → 08:35 上海 历时1小时35分  2026年12月25日（周五）  ¥690\n订单号：TK202612240001，2位乘客，合计¥1380。祝您旅途愉快。"
+    },
+    {
+      "name": "第二笔订单生成",
+      "passed": true,
+      "detail": "[{'order_id': 'TK202612240001', 'flight_id': 4, 'flight_no': 'CA1001', 'airline': '国航', 'departure': '北京', 'destination': '上海', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '07:00', 'arr_time': '08:35', 'arr_next_day': 0, 'duration_min': 95, 'price': 690, 'num_people': 2, 'total_price': 1380, 'status': 'confirmed', 'created_at': '2026-12-24 12:42:57'}, {'order_id': 'TK202612240002', 'flight_id': 3154, 'flight_no': 'CA1736', 'airline': '国航', 'departure': '广州', 'destination': '深圳', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '08:20', 'arr_time': '09:55', 'arr_next_day': 0, 'duration_min': 95, 'price': 330, 'num_people': 1, 'total_price': 330, 'status': 'confirmed', 'created_at': '2026-12-24 12:42:57'}]"
+    },
+    {
+      "name": "取消最近有效订单",
+      "passed": true,
+      "detail": "已为您取消订单 TK202612240002：国航CA1736  08:20 广州 → 09:55 深圳 历时1小时35分  2026年12月25日（周五）  ¥330，退款¥330。还需要其他帮助吗？"
+    },
+    {
+      "name": "取消后清理槽位与阶段",
+      "passed": true,
+      "detail": "{'turn': 8, 'intent': 'cancel_order', 'slots': {}, 'missing': ['departure', 'destination', 'date', 'num_people'], 'stage': 'cancelled', 'n_flights': 0, 'selected_flight': None, 'orders': [{'order_id': 'TK202612240001', 'flight_id': 4, 'flight_no': 'CA1001', 'airline': '国航', 'departure': '北京', 'destination': '上海', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '07:00', 'arr_time': '08:35', 'arr_next_day': 0, 'duration_min': 95, 'price': 690, 'num_people': 2, 'total_price': 1380, 'status': 'confirmed', 'created_at': '2026-12-24 12:42:57'}, {'order_id': 'TK202612240002', 'flight_id': 3154, 'flight_no': 'CA1736', 'airline': '国航', 'departure': '广州', 'destination': '深圳', 'date': '2026-12-25', 'date_cn': '2026年12月25日（周五）', 'dep_time': '08:20', 'arr_time': '09:55', 'arr_next_day': 0, 'duration_min': 95, 'price': 330, 'num_people': 1, 'total_price': 330, 'status': 'cancelled', 'created_at': '2026-12-24 12:42:57', 'cancelled_at': '2026-12-24 12:42:57'}], 'active_orders': 1}"
+    },
+    {
+      "name": "按订单号取消指定订单",
+      "passed": true,
+      "detail": "已为您取消订单 TK202612240001：国航CA1001  07:00 北京 → 08:35 上海 历时1小时35分  2026年12月25日（周五）  ¥690，退款¥1380。还需要其他帮助吗？"
+    },
+    {
+      "name": "重复取消提示",
+      "passed": true,
+      "detail": "订单 TK202612240001 此前已取消，无需重复操作。"
+    },
+    {
+      "name": "错误订单号提示",
+      "passed": true,
+      "detail": "抱歉，未找到订单号「TK209901010001」对应的订单，请核对订单号后重试。"
+    },
+    {
+      "name": "全部取消后提示",
+      "passed": true,
+      "detail": "您目前的订单都已取消，没有可取消的有效订单。"
+    },
+    {
+      "name": "取消后重新订票槽位干净",
+      "passed": true,
+      "detail": "{}"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "TK202612240001",
+      "flight_id": 4,
+      "flight_no": "CA1001",
+      "airline": "国航",
+      "departure": "北京",
+      "destination": "上海",
+      "date": "2026-12-25",
+      "date_cn": "2026年12月25日（周五）",
+      "dep_time": "07:00",
+      "arr_time": "08:35",
+      "arr_next_day": 0,
+      "duration_min": 95,
+      "price": 690,
+      "num_people": 2,
+      "total_price": 1380,
+      "status": "cancelled",
+      "created_at": "2026-12-24 12:42:57",
+      "cancelled_at": "2026-12-24 12:42:57"
+    },
+    {
+      "order_id": "TK202612240002",
+      "flight_id": 3154,
+      "flight_no": "CA1736",
+      "airline": "国航",
+      "departure": "广州",
+      "destination": "深圳",
+      "date": "2026-12-25",
+      "date_cn": "2026年12月25日（周五）",
+      "dep_time": "08:20",
+      "arr_time": "09:55",
+      "arr_next_day": 0,
+      "duration_min": 95,
+      "price": 330,
+      "num_people": 1,
+      "total_price": 330,
+      "status": "cancelled",
+      "created_at": "2026-12-24 12:42:57",
+      "cancelled_at": "2026-12-24 12:42:57"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机票预订对话系统</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <!-- 顶部标题栏 -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">✈</span>
+      <div>
+        <h1>机票预订对话系统</h1>
+        <p>基于传统 NLP 架构 · NLU → DST → DPL → NLG</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="model-select">模型
+        <select id="modelSelect">
+          <option value="nb">朴素贝叶斯</option>
+          <option value="svm">支持向量机</option>
+        </select>
+      </label>
+      <button id="newBtn" class="btn btn-primary">新会话</button>
+      <button id="resetBtn" class="btn btn-ghost">重置</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <!-- 聊天区 -->
+    <section class="chat-panel">
+      <div id="messages" class="messages">
+        <div class="welcome">
+          <div class="welcome-icon">✈</div>
+          <h2>您好，我是机票预订助手</h2>
+          <p>我可以帮您预订机票、查询票价、取消订单。</p>
+          <div class="quick-actions">
+            <button class="quick" data-text="我要订一张从北京到上海的机票">预订机票</button>
+            <button class="quick" data-text="查一下去广州的机票多少钱">查询票价</button>
+            <button class="quick" data-text="取消订单">取消订单</button>
+          </div>
+        </div>
+      </div>
+      <div class="input-bar">
+        <input id="userInput" type="text" placeholder="输入消息，例如：我要订一张从北京到上海的机票" autocomplete="off">
+        <button id="sendBtn" class="btn btn-send">发送</button>
+      </div>
+    </section>
+
+    <!-- 状态侧边栏 -->
+    <aside class="state-panel">
+      <h3>对话状态追踪 (DST)</h3>
+      <div class="state-item"><span class="state-label">当前意图</span><span id="stIntent" class="badge">—</span></div>
+      <div class="state-item"><span class="state-label">对话阶段</span><span id="stStage" class="badge">—</span></div>
+      <div class="state-item"><span class="state-label">对话轮次</span><span id="stTurn" class="badge">0</span></div>
+
+      <h4>已填充槽位</h4>
+      <div id="slots" class="slots">
+        <div class="slot-empty">暂无槽位</div>
+      </div>
+
+      <h4>缺失槽位</h4>
+      <div id="missing" class="missing">
+        <div class="slot-empty">无</div>
+      </div>
+
+      <h4>我的订单</h4>
+      <div id="orders" class="orders">
+        <div class="slot-empty">暂无订单</div>
+      </div>
+
+      <h4>最近数据库检索</h4>
+      <div id="dbInfo" class="db-info">
+        <div class="slot-empty">尚未查询</div>
+      </div>
+
+      <div class="pipeline">
+        <h4>模块流水线</h4>
+        <div class="pipe-step" id="pipe-nlu">NLU 意图识别 <span>—</span></div>
+        <div class="pipe-arrow">↓</div>
+        <div class="pipe-step" id="pipe-dst">DST 状态追踪 <span>—</span></div>
+        <div class="pipe-arrow">↓</div>
+        <div class="pipe-step" id="pipe-dpl">DPL 策略决策 <span>—</span></div>
+        <div class="pipe-arrow">↓</div>
+        <div class="pipe-step" id="pipe-nlg">NLG 模板生成 <span>完成</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

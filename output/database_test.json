@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "name": "航班库规模统计",
+      "passed": true,
+      "detail": "{'total': 9810, 'routes': 109, 'dates': 30, 'date_range': '2026-12-24 ~ 2027-01-22'}"
+    },
+    {
+      "name": "日期列全部为真实 YYYY-MM-DD 且不早于今天",
+      "passed": true,
+      "detail": "30 个日期, 2026-12-24 ~ 2027-01-22"
+    },
+    {
+      "name": "库内精确命中标注 db",
+      "passed": true,
+      "detail": "source=db count=3 date=2026-12-25"
+    },
+    {
+      "name": "航班号/时刻/价格与SQLite一致",
+      "passed": true,
+      "detail": "['CA1001', 'MU1008', 'CZ1015']"
+    },
+    {
+      "name": "同航线班次航班号互不相同",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "航班号前缀与航司一致",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "到达时刻晚于出发时刻（含次日标识）",
+      "passed": true,
+      "detail": "[('07:00', '08:35', 0), ('12:00', '13:35', 0), ('17:00', '18:35', 0)]"
+    },
+    {
+      "name": "口语与具体日期对应同一套真实班次",
+      "passed": true,
+      "detail": "12月25号"
+    },
+    {
+      "name": "时段筛选真实生效",
+      "passed": true,
+      "detail": "小时=[12], note="
+    },
+    {
+      "name": "过去日期拒绝对外提供航班",
+      "passed": true,
+      "detail": "2026-12-20 -> past"
+    },
+    {
+      "name": "库外航线来自SQLite真实记录",
+      "passed": true,
+      "detail": "source=db_extended, 该航线为按需扩充班次，已写入SQLite航班库"
+    },
+    {
+      "name": "按需扩充航线二次查询结果一致",
+      "passed": true,
+      "detail": "['CA5361', 'MU5368', 'CZ5375']"
+    },
+    {
+      "name": "按价格升序真实筛选",
+      "passed": true,
+      "detail": "[690, 720, 750]"
+    },
+    {
+      "name": "能赶上查询记录元数据",
+      "passed": true,
+      "detail": "[SQLite航班库] 2026年12月24日（周四） · 上海 → 北京 · 命中1班 / 库内共9900班"
+    },
+    {
+      "name": "结果均为未起飞班次",
+      "passed": true,
+      "detail": "now=782, dep=[1060]"
+    },
+    {
+      "name": "回复展示完整年月日",
+      "passed": true,
+      "detail": "[SQLite航班库] 2026年12月24日（周四） · 上海 → 北京 · 命中1班 / 库内共9900班"
+    }
+  ],
+  "db_stats": {
+    "total": 9810,
+    "routes": 109,
+    "dates": 30,
+    "date_range": "2026-12-24 ~ 2027-01-22"
+  }
+}
