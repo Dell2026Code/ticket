@@ -66,51 +66,6 @@ ticket/
 | 任务二 | DST + DPL + 数据库交互 + 订单实体 | `src/dst.py`、`src/dpl.py`、`src/order.py`、`database.py` | 40% |
 | 任务三 | NLG 模板生成 + 测试 + 评估 | `src/nlg.py`、`tests/`、`evaluate.py` | 30% |
 
-## 本地安装与运行（CMD）
-
-```cmd
-cd /d D:\课程\专业课材料\人工智能\ticket
-pip install -r requirements.txt
-```
-
-安装后按需执行：
-
-```cmd
-cd /d D:\课程\专业课材料\人工智能\ticket
-
-:: 1. 生成意图数据集 (8:2 划分, 固定随机种子)
-python dataset.py
-
-:: 2. 初始化 SQLite 航班库并导出 JSON 备份
-python database.py
-
-:: 3. 命令行交互对话 (输入 退出 结束)
-python main.py
-
-:: 4. 三个官方对话用例 (输出完整日志)
-python tests\test_dialogues.py
-
-:: 5. 订单实体与取消订单闭环测试
-python tests\test_orders.py
-
-:: 6. 数据库真实筛选与检索透明度测试
-python tests\test_database.py
-
-:: 7. 真实日期 / 12306 风格展示 / 库存一致性测试
-python tests\test_dates.py
-
-:: 8. 地点合法性与虚构地点拦截测试
-python tests\test_cities.py
-
-:: 9. 全量评估 (会按当前日期重建航班库, 再统计全部指标)
-python evaluate.py
-
-:: 10. 启动 Web 前后端, 浏览器访问 http://127.0.0.1:5000
-python web\server.py
-```
-
-> 若 5000 端口被上次进程占用，可在 CMD 执行 `netstat -ano | findstr :5000` 找到 PID 后 `taskkill /PID <PID> /F`，再重新启动服务。
-
 ## 功能要点
 
 - **意图分类**：5 类意图（`book_flight` / `cancel_order` / `query_price` / `confirm` / `deny`），TF-IDF + 朴素贝叶斯（可切换 SVM）+ 短句规则兜底。
